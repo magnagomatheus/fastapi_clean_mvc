@@ -29,9 +29,7 @@ def create_crud_router(
     hooks: Optional[Hooks[ModelT, CreateT, UpdateT]] = None,
     page_size_limit: int = 200,
 ) -> APIRouter:
-    """
-    Cria endpoints: POST /, GET /, GET /{id}, PATCH /{id}, DELETE /{id}
-    """
+
     router = APIRouter(prefix=prefix, tags=tags)
 
     repo: Repository[ModelT, CreateT, UpdateT] = Repository(model)

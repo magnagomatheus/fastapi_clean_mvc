@@ -8,13 +8,9 @@ class AddressBase(SQLModel):
     cidade: str = Field(index=True)
     bairro: str = Field(index=True) 
 
-# Creating the Address class to relate to Person
 class Address(AddressBase, table=True):
     address_id: int | None = Field(default=None, primary_key = True, index=True)
     person: Optional["Person"] = Relationship(back_populates="address")
-
-
-# ---------- PERSON ----------
 
 class PersonBase(SQLModel):
     name: str = Field(index=True)

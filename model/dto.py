@@ -19,13 +19,10 @@ class AddressUpdate(AddressBase):
 class AddressRead(AddressBase):
     address_id:int
 
-
-# ---------- PERSON ----------
 class PersonPublic(PersonBase):
     person_id:int
     model_config = {"from_attributes": True}
 
-# Create a person bonded with a address
 class PersonCreate(PersonBase):
     address_id: Optional[int] = None
 
